@@ -21,12 +21,13 @@
 
 char *get_next_line(int fd)
 {
-    static int letterreader;
+    static char *jumppointer;
+    char buff[BUFFER_SIZE];
     char *lineread;
     int sentenceender;
 
     if(BUFFER_SIZE <= 0)
-        return()
+        return(NULL)
     if(fd < 0)
         return(NULL)
 

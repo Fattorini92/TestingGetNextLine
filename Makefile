@@ -16,7 +16,7 @@ $(NAME): $(OBJ)
 %.o: %.c get_next_line.h
 	$(CC) -c $< -o $@
 
-clean: $(OBJ)
+clean:
 	$(RM) $(OBJ)
 
 fclean: clean
@@ -32,5 +32,8 @@ tclean: fclean
 mainonly: 
 	$(CC) main.c -o main
 	./main sample.txt
+
+mainclean:
+	$(RM) main
 
 re: fclean all

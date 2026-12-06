@@ -26,17 +26,18 @@ int linecounter(int fd)
     return(counter);
 }
 
-int ft_letterreader(char *buff)
+char	*jumpfinder(const char *s)
 {
-    static int textreader;
-    int bufferreader;
-    textreader = 0;
-    bufferreader = 0;
-    while(buff[bufferreader])
-        {
-            if(buff[bufferreader] == '\n')
-                return(textreader);
-            textreader++;
-            bufferreader++;
-        }
+	size_t	i;
+
+	i = 0;
+	while (s[i])
+	{
+		if (s[i] == '\n')
+			return ((char *)(s + i));
+		i++;
+	}
+	if ((char)c == '\0')
+		return ((char *)(s + i));
+	return (NULL);
 }
