@@ -12,18 +12,74 @@
 
 #include "get_next_line.h"
 
-char	*endfinder(const char *s)
+void ft_strlcat(char *dest, char *src)
 {
-	size_t	i;
+    unsigned int a;
+    unsigned int b;
+    a = 0;
+    b = 0;
+    while(dest[a])
+    {
+        a++;
+    }
+    while(src[b])
+    {
+        dest[a] = src[b]
+        a++;
+        b++;
+    }
+}
 
-	i = 0;
-	while (s[i])
-	{
-		if (s[i] == '.')
-			return ((char *)(s + i));
-		i++;
-	}
-	return (NULL);
+char *jumpfinder(char *buf)
+{
+    static int slashn;
+    slashn = 0;
+    int i;
+    i = 0;
+    char *beforenbuf;
+    beforenbuf = malloc(sizeof(char *))
+    while(buf[i] != '\n')
+    {
+        beforenbuf[i] = buf[i];
+        i++;
+        slashn++;        
+    }
+    ft_strlcat(singleline, beforenbuf);
+    free(beforenbuf);
+
+    return(buf + slashn);
+}
+
+char *get_next_line(int fd)
+{
+    char *singleline;
+    static int slashn;
+    slashn = 0;
+    char buf[BUFFER_SIZE];
+    int i;
+    char newbuf[BUFFER_SIZE];
+    singleline = malloc(sizeof(char *));
+    if(singleline == NULL)
+        return("ERROR");
+
+    while(read(fd, buf, BUFFER_SIZE) > 0)
+        {
+        i = 0;
+        while(i < BUFFER_SIZE)
+            {
+            if(buf[i] = '\n')
+            {
+
+            }
+            newbuf[i] = buf[i];
+            slashn++;    
+            i++;            
+            }
+            newbuf[i] = '\0';
+        ft_strlcat(singleline,newbuf);
+        free(newbuf);
+        }
+    return(singleline);
 }
 
 int main(int argc, const char **argv)
