@@ -34,7 +34,6 @@ char *jumpfinder(char *buf, int slashn, char *singleline)
 {
     int i;
     i = 0;
-    int n;
     char *beforenbuf;
     beforenbuf = malloc(sizeof(char *));
     while(buf[i] != '\n')
@@ -47,8 +46,7 @@ char *jumpfinder(char *buf, int slashn, char *singleline)
     beforenbuf[i+1] = '\0';
     ft_strlcat(singleline, beforenbuf);
     free(beforenbuf);
-    n = slashn;
-    return(singleline);
+    return(singleline + slashn);
 }
 
 char *get_next_line(int fd)
@@ -56,12 +54,14 @@ char *get_next_line(int fd)
     char *singleline;
     static int slashn;
     slashn = 0;
-    char buf[BUFFER_SIZE + 1];
+    char *buf;
     int i;
-    char newbuf[BUFFER_SIZE + 1];
+    char *newbuf;
+    buf = malloc(BUFFER_SIZE + 1 );
+    newbuf = malloc(BUFFER_SIZE + 1);
     singleline = malloc(sizeof(char *));
-    if(singleline == NULL || BUFFER_SIZE <= 0)
-        return("ERROR");
+    if(newbuf == NULL || buf == NULL || singleline == NULL || BUFFER_SIZE <= 0)
+        return("ERRORMALLOC");
     
     while(read(fd, buf, BUFFER_SIZE) > 0)
         {
@@ -86,40 +86,32 @@ char *get_next_line(int fd)
 int main(int argc, const char **argv)
 {
     int fd;
-    int count;
-    // int i;
-    char buf[BUFFER_SIZE];
+    // int count;
+    // // int i;
+    // char buf[BUFFER_SIZE];
     // char *lastline;
     
     fd = open(argv[1], O_RDONLY);
-    count = 0;
+    // count = 0;
     // i = 0;
-    
     if(argc < 5)
-    while(count < argc)
-{
-    printf("show argument %d = %s\n", count, argv[count]);
-    count++;
-}
-    printf("show values read = %ld\n", read(fd , buf, BUFFER_SIZE));
-    printf("buf value = %ld and content is = %s\n", strlen(buf), buf);
-    printf("show values read = %ld\n", read(fd , buf, BUFFER_SIZE));
-    printf("buf value = %ld and content is = %s\n", strlen(buf), buf);
-while(read(fd, buf, BUFFER_SIZE) > 0)
-{
-    // if(strlen(lastline) != BUFFER_SIZE)
-    // {
-        
-    //     write(1, lastline, strlen(lastline));
-    //     return(0);
-    // }
-    printf("content is = %s\n", buf);
-    // lastline = endfinder(buf);
-}
-    // while(i < linecounter(fd))
-    // {
-    //     printf("Line %d = %s\n", i, get_next_line(fd));
-    //     i++;
-    // }
+    printf("This line is %s\n", get_next_line(fd));
+    
+//     if(argc < 5)
+//     while(count < argc)
+// {
+//     printf("show argument %d = %s\n", count, argv[count]);
+//     count++;
+// }
+//     printf("show values read = %ld\n", read(fd , buf, BUFFER_SIZE));
+//     printf("buf value = %ld and content is = %s\n", strlen(buf), buf);
+//     printf("show values read = %ld\n", read(fd , buf, BUFFER_SIZE));
+//     printf("buf value = %ld and content is = %s\n", strlen(buf), buf);
+
+// while(read(fd, buf, BUFFER_SIZE) > 0)
+// {
+//     printf("content is = %s\n", buf);
+// }
+
     return(0);
 }
