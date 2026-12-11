@@ -19,24 +19,7 @@
 // Description Write a function that returns a line read from a file
 // descriptor
 
-char *get_next_line(int fd)
-{
-    static char *jumppointer;
-    char buff[BUFFER_SIZE];
-    char *lineread;
-    int sentenceender;
 
-    if(BUFFER_SIZE <= 0)
-        return(NULL)
-    if(fd < 0)
-        return(NULL)
-
-    lineread = malloc(letterreader * sizeof(char))
-    if(malloc == NULL)
-        return(NULL);
-
-return(lineread)
-}
 
 //  Repeated calls (e.g., using a loop) to your get_next_line() function should let you read
 // the text file pointed to by the file descriptor, one line at a time.

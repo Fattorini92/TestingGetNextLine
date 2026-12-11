@@ -24,30 +24,31 @@ void ft_strlcat(char *dest, char *src)
     }
     while(src[b])
     {
-        dest[a] = src[b]
+        dest[a] = src[b];
         a++;
         b++;
     }
 }
 
-char *jumpfinder(char *buf)
+char *jumpfinder(char *buf, int slashn, char *singleline)
 {
-    static int slashn;
-    slashn = 0;
     int i;
     i = 0;
+    int n;
     char *beforenbuf;
-    beforenbuf = malloc(sizeof(char *))
+    beforenbuf = malloc(sizeof(char *));
     while(buf[i] != '\n')
     {
         beforenbuf[i] = buf[i];
         i++;
         slashn++;        
     }
+    beforenbuf[i] = '\n';
+    beforenbuf[i+1] = '\0';
     ft_strlcat(singleline, beforenbuf);
     free(beforenbuf);
-
-    return(buf + slashn);
+    n = slashn;
+    return(singleline);
 }
 
 char *get_next_line(int fd)
@@ -55,21 +56,21 @@ char *get_next_line(int fd)
     char *singleline;
     static int slashn;
     slashn = 0;
-    char buf[BUFFER_SIZE];
+    char buf[BUFFER_SIZE + 1];
     int i;
-    char newbuf[BUFFER_SIZE];
+    char newbuf[BUFFER_SIZE + 1];
     singleline = malloc(sizeof(char *));
-    if(singleline == NULL)
+    if(singleline == NULL || BUFFER_SIZE <= 0)
         return("ERROR");
-
+    
     while(read(fd, buf, BUFFER_SIZE) > 0)
         {
         i = 0;
         while(i < BUFFER_SIZE)
             {
-            if(buf[i] = '\n')
+            if(buf[i] == '\n')
             {
-
+            return(jumpfinder(buf, slashn, singleline));
             }
             newbuf[i] = buf[i];
             slashn++;    
@@ -78,7 +79,7 @@ char *get_next_line(int fd)
             newbuf[i] = '\0';
         ft_strlcat(singleline,newbuf);
         free(newbuf);
-        }
+        }     
     return(singleline);
 }
 
