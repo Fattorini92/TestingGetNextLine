@@ -11,31 +11,35 @@
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
-#define GET_NEXT_LINE_H
+# define GET_NEXT_LINE_H
 
-#ifndef BUFFER_SIZE
-#define BUFFER_SIZE 10000000000
-#endif
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 10
+# endif
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
-#include <fcntl.h>
-#include <string.h>
+# include <fcntl.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <string.h>
+# include <unistd.h>
 
 typedef struct s_list
 {
-    char *content;
-    struct s_list *next;
-} t_list;
+	char			*content;
+	struct s_list	*next;
+}					t_list;
 
-char *get_next_line(int fd);
-<<<<<<< HEAD
-=======
-int linecounter(int fd);
-char *ft_lastline(char *buf, char *statico);
-char *ft_strcat(char *dest, char *src);
->>>>>>> refs/remotes/origin/main
+char				*get_next_line(int fd);
+void				ft_newlinkedlist(t_list **list, int fd);
+t_list				*ft_lstlast(t_list *list);
+void				appendnode(t_list **list, char *buf);
+int					found_newline(t_list *list);
+char				*ft_copystr(t_list *list, char *line);
+void				ft_polish(t_list **list);
+int					ft_findlen(t_list *list);
+void				freelist(t_list **list, t_list *clean_node,
+						char *leftovers);
+char				*ft_getline(t_list *list);
 
 // Function Name get_next_line
 // Prototype char *get_next_line(int fd);

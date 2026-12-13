@@ -20,7 +20,7 @@ clean:
 	$(RM) $(OBJ)
 
 fclean: clean
-	$(RM) getnextline.a
+	$(RM) $(NAME)
 
 test: $(NAME)
 	$(CC) main.c $(NAME) -o test_get_next_line

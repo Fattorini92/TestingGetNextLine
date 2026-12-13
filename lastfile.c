@@ -240,7 +240,7 @@ int main(void)
     i = 0;
     while ((line = get_next_line(fd)) != NULL)
     {
-        printf("Line %d: %s", i, line);
+        printf("Line %d: %s", i + 1, line);
         free(line);
         i++;
     }

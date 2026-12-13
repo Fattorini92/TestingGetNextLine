@@ -12,81 +12,127 @@
 
 #include "get_next_line.h"
 
-// Return Value Read line: correct behavior
-// NULL: there is nothing else to read, or an error
-// occurred
-// External Functions read, malloc, free
-// Description Write a function that returns a line read from a file
-// descriptor
-
-<<<<<<< HEAD
-int ft_putstr(char *string)
+void freelist(t_list **list, t_list *clean_node, char *leftovers)
 {
-    int i;
-
-    i = 0;
-    if (!string)
-        return (0);
-    while (string[i] != '\0')
+    t_list *temp;
+    if(*list == NULL)
+        return;
+    while(*list)
     {
-        write(1, &string[i], 1);
-        i++;
+        temp = (*list)->next;
+        free((*list)->content);
+        free(*list);
+        *list = temp;
     }
-    return (1);
+    *list = NULL;
+    if(clean_node->content[0] != '\0')
+    {
+        *list = clean_node;
+    }
+    else
+    {
+        free(leftovers);
+        free(clean_node);
+    }    
 }
 
-// si fuera un solo string enorme, que haria?
-//
+void ft_polish(t_list **list)
+{
+    t_list *clean_node;
+    t_list *last_node;
+    int i;
+    int j;
+    char *leftovers;
+    leftovers = malloc(BUFFER_SIZE + 1);
+    clean_node = malloc(sizeof(t_list));
+    last_node = ft_lstlast(*list);
+    if(list == NULL || clean_node == NULL || last_node == NULL)
+        return;
+    i = 0;
+    j = 0;
+    while(last_node->content[i] && last_node->content[i] != '\n')
+    {  
+    i++;
+    }
+    while(last_node->content[i] && last_node->content[i + 1])
+        {
+            leftovers[j] = last_node->content[i + 1];
+            i++;
+            j++;
+        }
+    leftovers[j] = '\0';
+    clean_node->content = leftovers;
+    clean_node->next = NULL;
+    freelist(list, clean_node, leftovers);
+}
+
+char *ft_copystr(t_list *list, char *line)
+{
+    int i;
+    int j;
+    if(list == NULL)
+        return(NULL);
+    i = 0;
+    while(list)
+    {
+        j = 0;
+        while(list->content[j])
+        {
+            if(list->content[j] == '\n')
+            {
+                line[i] = '\n';
+                line[i + 1] = '\0';
+                return(line);
+            }
+            line[i] = list->content[j];
+            i++;
+            j++;
+        }
+        list = list->next;
+    }
+    line[i] = '\0';
+    return(line);
+}
+
+int ft_findlen(t_list *list)
+{
+    int i;
+    int len;
+    if(list == NULL)
+        return(0);
+    len = 0;
+    while(list)
+    {
+        i = 0;
+        while(list->content[i])
+        {
+            if(list->content[i] == '\n')
+                {
+                    len++;
+                    return(len);
+                }
+            i++;
+            len++;
+        }
+        list = list->next;
+    }
+    return(len);
+}
 
 char *get_next_line(int fd)
 {
-    static char *jumppointer;
-    char buff[BUFFER_SIZE];
-    char *lineread;
-    int sentenceender;
+    static t_list *list;
+    char *nextline;
 
-    if (fd < 0 || BUFFER_SIZE <= 0)
-        return (NULL);
-    char **arrayofstring;
-    int arryaofstringscopycounter;
-    arrayofstring = malloc(sizeof(char **));
-    arryaofstringscopycounter = 0;
+    if(fd < 0 || BUFFER_SIZE <= 0 || read(fd, &nextline, 0) < 0)
+        return(NULL);
 
-    while (ftfindjump(buff) > 0)
-    {
-        read(fd, buff, BUFFER_SIZE);
-    }
-    lineread = malloc((letterreader(fd) + 1) * sizeof(char));
-    if (malloc == NULL)
-        return (NULL);
+    ft_newlinkedlist(&list, fd);
 
-    return (lineread);
+    if(list == NULL)
+        return(NULL);
+
+    nextline = ft_getline(list);
+    ft_polish(&list);
+    return(nextline);
 }
-
-int main(void)
-{
-    printf("%d = value\n", ft_putstr("hola "));
-
-    return (0);
-}
-=======
-
->>>>>>> refs/remotes/origin/main
-
-//  Repeated calls (e.g., using a loop) to your get_next_line() function should let you read
-// the text file pointed to by the file descriptor, one line at a time.
-// • Your function should return the line that was read.
-// If there is nothing else to read or if an error occurred, it should return NULL.
-// • Make sure that your function works as expected both when reading a file and when reading
-// from the standard input.
-// • Please note that the returned line should include the terminating \n character, except if
-// the end of file was reached and does not end with a \n character.
-// • Your header file get_next_line.h must at least contain the prototype of the get_next_line()
-// function.
-// • Add all the helper functions you need in the get_next_line_utils.c file.
-// A good start would be to know what a static variable is.
-// • Because you will have to read files in get_next_line(), add this option to your compiler
-// call: -D BUFFER_SIZE=n
-// It will define the buffer size for read().
-// The buffer size value will be modified by your peer-evaluators and the Moulinette in order
-// to test your code.

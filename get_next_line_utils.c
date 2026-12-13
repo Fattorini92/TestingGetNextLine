@@ -10,34 +10,89 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-# include "get_next_line.h"
+#include "get_next_line.h"
 
-int linecounter(int fd)
+char	*ft_getline(t_list *list)
 {
-    int counter;
-    char buff[BUFFER_SIZE];
+	int		line_len;
+	char	*line;
 
-
-    counter = 0;
-    while(read(fd, buff, BUFFER_SIZE))
-        {
-            counter++;
-        }
-    return(counter);
+	line_len = ft_findlen(list);
+	line = malloc(line_len + 1);
+	if (line == NULL)
+		return (NULL);
+	return (ft_copystr(list, line));
 }
 
-char	*jumpfinder(const char *s)
+t_list	*ft_lstlast(t_list *list)
 {
-	size_t	i;
-
-	i = 0;
-	while (s[i])
+	if (!list)
+		return (NULL);
+	while (list && list->next)
 	{
-		if (s[i] == '\n')
-			return ((char *)(s + i));
-		i++;
+		list = list->next;
 	}
-	if ((char)c == '\0')
-		return ((char *)(s + i));
-	return (NULL);
+	return (list);
+}
+
+void	appendnode(t_list **list, char *buf)
+{
+	t_list	*last_node;
+	t_list	*new_node;
+
+	last_node = ft_lstlast(*list);
+	new_node = malloc(sizeof(t_list));
+	if (new_node == NULL)
+		return ;
+	if (last_node == NULL)
+	{
+		*list = new_node;
+	}
+	else
+	{
+		last_node->next = new_node;
+	}
+	new_node->content = buf;
+	new_node->next = NULL;
+}
+
+int	found_newline(t_list *list)
+{
+	int	i;
+
+	if (list == NULL)
+		return (0);
+	while (list)
+	{
+		i = 0;
+		while (list->content[i] && i < BUFFER_SIZE)
+		{
+			if (list->content[i] == '\n')
+				return (1);
+			i++;
+		}
+		list = list->next;
+	}
+	return (0);
+}
+
+void	ft_newlinkedlist(t_list **list, int fd)
+{
+	int		char_read;
+	char	*buf;
+
+	while (!found_newline(*list))
+	{
+		buf = malloc((BUFFER_SIZE + 1) * (sizeof(char)));
+		if (buf == NULL)
+			return ;
+		char_read = read(fd, buf, BUFFER_SIZE);
+		if (char_read <= 0)
+		{
+			free(buf);
+			return ;
+		}
+		buf[char_read] = '\0';
+		appendnode(list, buf);
+	}
 }
