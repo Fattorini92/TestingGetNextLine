@@ -30,6 +30,12 @@ typedef struct s_list
 } t_list;
 
 char *get_next_line(int fd);
+<<<<<<< HEAD
+=======
+int linecounter(int fd);
+char *ft_lastline(char *buf, char *statico);
+char *ft_strcat(char *dest, char *src);
+>>>>>>> refs/remotes/origin/main
 
 // Function Name get_next_line
 // Prototype char *get_next_line(int fd);
